@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادات سوريسو — ابتسامة تبدأ بخطوة مطمنة</title>
+<link rel="icon" type="image/png" href="photos/logo-ink.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --blue:#1D5E8C;          /* brand blue, sampled from the logo */
+  --blue-d:#164B70;
+  --ink:#0C2130;
+  --yellow:#F5C518;        /* brand yellow, sampled from the logo */
+  --paper:#F6F7F5;
+  --white:#FFFFFF;
+  --line:#DFE6EA;
+  --muted:#6B7C88;
+  --text:#122B3A;
+  --sh:0 26px 50px -34px rgba(12,33,48,.55);   /* one shadow, everywhere */
+  --r:22px;
+  --pad:88px;
+  --D:"Amiri",serif;
+  --B:"IBM Plex Sans Arabic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--text);font-family:var(--B);font-size:19px;line-height:1.8;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.arc-top{border-radius:999px 999px var(--r) var(--r)}
+.card{background:var(--white);border-radius:var(--r);box-shadow:var(--sh)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:14px;font-family:var(--B);font-size:16.5px;font-weight:600;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-y{background:var(--yellow);color:var(--ink)}
+.btn-white{background:var(--white);color:var(--blue)}
+.btn-line{border:1.5px solid rgba(255,255,255,.45);color:#fff}
+.btn-line:hover{border-color:#fff}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-lg{height:60px;padding:0 34px;font-size:17px}
+h1,h2,h3{margin:0}
+h2{font-family:var(--D);font-weight:700;font-size:50px;line-height:1.22;letter-spacing:-.01em}
+.lead{font-size:19.5px;line-height:1.85;color:#3D5563;max-width:60ch;margin:16px 0 0}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--blue);background:#E9F0F5;border-radius:999px;padding:8px 16px;margin-bottom:22px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--yellow);display:inline-block}
+
+/* ============ NAV ============ */
+.nav{background:var(--blue);color:#fff;position:relative;z-index:6}
+.nav-in{display:flex;align-items:center;gap:34px;height:92px}
+.nav img{height:44px;width:auto}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15.5px;color:rgba(255,255,255,.85);flex:1}
+.nav ul a:hover{color:#fff}
+.nav-act{display:flex;gap:10px;align-items:center}
+.nav-act .btn{height:46px;padding:0 20px;font-size:15px}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.35);align-items:center;justify-content:center}
+
+/* ============ HERO ============ */
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden;padding:64px 0 150px}
+.hero-media::before{content:"";position:absolute;inset:-15px;border:12px solid var(--yellow);border-radius:999px 999px calc(var(--r) + 15px) calc(var(--r) + 15px);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:70px;align-items:center}
+.hero h1{font-family:var(--D);font-weight:700;font-size:92px;line-height:1.1;letter-spacing:-.02em;margin:0 0 26px}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero p{font-size:20px;line-height:1.85;color:rgba(255,255,255,.82);max-width:52ch;margin:0 0 34px}
+.hero .kicker{background:rgba(255,255,255,.12);color:#fff}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.rate{display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:10px 20px}
+.rate b{font-family:var(--D);font-size:24px;line-height:1}
+.rate .stars{color:var(--yellow);letter-spacing:2px;font-size:13px}
+.rate span{font-size:14px;color:rgba(255,255,255,.8)}
+.hero-media{position:relative}
+.hero-media .frame{overflow:hidden;border-radius:999px 999px var(--r) var(--r);box-shadow:var(--sh);border:1px solid rgba(255,255,255,.15)}
+.hero-media .frame img{width:100%;height:600px;object-fit:cover}
+.hero-media .tag{position:absolute;left:-4px;bottom:38px;background:var(--white);color:var(--ink);border-radius:18px;padding:18px 22px;box-shadow:var(--sh);display:flex;gap:14px;align-items:center;max-width:330px}
+.hero-media .tag b{display:block;font-size:16px}
+.hero-media .tag span{font-size:13.5px;color:var(--muted);line-height:1.6}
+.ico{width:46px;height:46px;border-radius:14px;background:var(--yellow);display:grid;place-items:center;flex:0 0 auto}
+
+/* ============ STATEMENT ============ */
+.statement{padding:96px 0 40px}
+.statement-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:end}
+.statement h2{font-size:56px;max-width:20ch}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:16.5px}
+.facts b{font-weight:600;color:var(--ink)}
+.facts span{color:var(--muted)}
+
+/* ============ SERVICES ============ */
+.services{padding:64px 0 104px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:44px}
+.svc{display:grid;grid-template-columns:1.06fr .94fr;gap:22px;align-items:stretch}
+.svc-main{background:var(--blue);color:#fff;border-radius:var(--r);padding:40px 38px;box-shadow:var(--sh);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.svc-main .arc2{position:absolute;left:-60px;bottom:-40px;width:420px;height:260px}
+.svc-main h3{font-family:var(--D);font-size:40px;line-height:1.25;margin:18px 0 12px;position:relative}
+.svc-main p{margin:0 0 26px;color:rgba(255,255,255,.82);font-size:17px;line-height:1.8;max-width:34ch;position:relative}
+.svc-main .meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:auto;position:relative}
+.pill{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 14px;font-size:14px;color:rgba(255,255,255,.9)}
+.svc-main .btn{margin-top:28px;align-self:flex-start;position:relative}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.svc-card{background:var(--white);border-radius:var(--r);padding:26px 24px;box-shadow:var(--sh);display:flex;flex-direction:column}
+.svc-card .ico{background:#E9F0F5;color:var(--blue);margin-bottom:16px}
+.svc-card h4{margin:0 0 6px;font-size:19px;font-weight:600}
+.svc-card p{margin:0;font-size:15px;color:var(--muted);line-height:1.7;flex:1}
+.svc-card .row{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.svc-card .dur{font-size:13.5px;color:var(--muted)}
+.svc-card .go{font-size:14.5px;font-weight:600;color:var(--blue)}
+.svc-all{grid-column:1/-1;background:#E9F0F5;border-radius:var(--r);padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.svc-all p{margin:0;font-size:16px;color:#3D5563}
+
+/* ============ WHY ============ */
+.why{padding:0 0 104px}
+.why-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:64px;align-items:center}
+.why-media{position:relative}
+.why-media .frame{overflow:hidden;border-radius:var(--r);box-shadow:var(--sh)}
+.why-media img{width:100%;height:620px;object-fit:cover}
+.why-media .badge{position:absolute;top:24px;right:-18px;background:var(--yellow);color:var(--ink);border-radius:16px;padding:14px 18px;font-weight:600;font-size:15px;box-shadow:var(--sh)}
+.pillars{display:grid;gap:0}
+.pillar{display:grid;grid-template-columns:56px 1fr;gap:22px;padding:26px 0;border-bottom:1px solid var(--line)}
+.pillar:first-child{padding-top:0}
+.pillar:last-child{border-bottom:0;padding-bottom:0}
+.pillar .n{font-family:var(--D);font-size:26px;color:var(--yellow);font-weight:700;line-height:1}
+.pillar h4{margin:0 0 6px;font-size:21px;font-weight:600}
+.pillar p{margin:0;font-size:16px;color:#3D5563;line-height:1.8;max-width:52ch}
+
+/* ============ STEPS ============ */
+.steps{background:var(--ink);color:#fff;padding:100px 0 0;position:relative;overflow:hidden}
+.steps h2{color:#fff}
+.steps .lead{color:rgba(255,255,255,.75)}
+.steps-arc{position:relative;margin-top:56px;height:230px}
+.steps-arc svg{position:absolute;inset:0;width:100%;height:100%}
+.steps-wrap{position:relative;margin-top:46px}
+.steps-arc{position:absolute;top:-10px;left:0;width:100%;height:240px;pointer-events:none}
+.stops{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-bottom:0}
+@media (min-width:721px){.stop:nth-child(2){transform:translateY(38px)}.stop:nth-child(3){transform:translateY(6px)}}
+.stop{padding:0 10px 92px;text-align:center}
+.stop .num{width:64px;height:64px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-family:var(--D);font-size:24px;font-weight:700;margin:0 auto 22px;box-shadow:0 0 0 10px rgba(245,197,24,.12)}
+.stop h4{margin:0 0 8px;font-size:20px;font-weight:600}
+.stop p{margin:0 auto;font-size:15.5px;color:rgba(255,255,255,.72);line-height:1.8;max-width:30ch}
+
+/* ============ BOOKING ============ */
+.booking{background:var(--ink);padding:0 0 110px}
+.booking-card{background:var(--white);border-radius:26px;box-shadow:var(--sh);padding:44px;display:grid;grid-template-columns:1.08fr .92fr;gap:48px}
+.booking-card h2{font-size:42px}
+.booking-card .lead{margin-top:12px;font-size:17.5px}
+.reassure{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
+.reassure li{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:#3D5563}
+.reassure .tick{width:22px;height:22px;border-radius:50%;background:#E9F0F5;color:var(--blue);display:grid;place-items:center;flex:0 0 auto;font-size:12px;margin-top:3px}
+.form{background:var(--paper);border-radius:18px;padding:28px}
+.form .row{margin-bottom:18px}
+.form label{display:block;font-size:13.5px;font-weight:600;color:#3D5563;margin-bottom:9px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:#3D5563;background:#fff}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{border:1px solid var(--line);border-radius:12px;background:#fff;text-align:center;padding:10px 0;font-size:14px;color:#3D5563}
+.slot.on{border-color:var(--yellow);background:#FFF7DA;color:var(--ink);font-weight:600}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{border:1px solid var(--line);border-radius:12px;height:50px;background:#fff;display:flex;align-items:center;padding:0 14px;font-size:14.5px;color:var(--muted)}
+.consent{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#3D5563;margin:2px 0 18px}
+.box{width:17px;height:17px;border-radius:5px;border:1px solid var(--line);background:#fff;flex:0 0 auto}
+.form .btn{width:100%;height:54px}
+.form .fine{margin:12px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+
+/* ============ REVIEWS ============ */
+.reviews{padding:104px 0}
+.rev-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+.score{background:var(--blue);color:#fff;border-radius:26px;padding:44px 38px;box-shadow:var(--sh);text-align:center;position:relative;overflow:hidden}
+.score .arc3{position:absolute;left:-60px;top:-80px;width:320px;height:220px;opacity:.35}
+.score b{font-family:var(--D);font-size:104px;line-height:1;display:block;position:relative}
+.score small{font-size:22px;font-weight:400;color:rgba(255,255,255,.75);font-family:var(--B)}
+.score .stars{color:var(--yellow);font-size:20px;letter-spacing:3px;margin:12px 0 10px;position:relative}
+.score p{margin:0;font-size:14.5px;color:rgba(255,255,255,.8);position:relative}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.tag{background:#fff;border-radius:999px;padding:9px 16px;font-size:14.5px;color:#3D5563;box-shadow:var(--sh)}
+
+/* ============ LOCATION ============ */
+.location{position:relative;padding:0 0 84px}
+.loc-photo{height:420px;overflow:hidden}
+.loc-photo img{width:100%;height:100%;object-fit:cover}
+.loc-card{background:var(--white);border-radius:24px;box-shadow:var(--sh);padding:38px;display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:36px;margin-top:-150px;position:relative;margin-inline:var(--pad);max-width:1264px;margin-left:auto;margin-right:auto}
+.loc-card h3{font-family:var(--D);font-size:32px;line-height:1.4;margin:0 0 10px}
+.loc-card p{margin:0;font-size:15.5px;color:var(--muted);line-height:1.8}
+.loc-col h5{margin:0 0 10px;font-size:14px;color:var(--muted);font-weight:600}
+.loc-col div{font-size:16px;color:var(--ink)}
+.loc-act{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.loc-act .btn{height:50px}
+
+/* ============ CTA ============ */
+.cta{background:var(--yellow);color:var(--ink);padding:76px 0;position:relative;overflow:hidden}
+.cta-in{display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;position:relative}
+.cta h2{font-size:54px;max-width:18ch}
+.cta p{margin:12px 0 0;font-size:18px;color:#4A3F0C}
+.cta .arc4{position:absolute;left:-120px;top:-140px;width:520px;height:340px;opacity:.35}
+
+/* ============ FOOTER ============ */
+.foot{background:var(--ink);color:#fff;padding:64px 0 40px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+.foot img{height:40px}
+.foot p{color:rgba(255,255,255,.65);font-size:15px;line-height:1.8;margin:16px 0 0;max-width:30ch}
+.foot h5{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.55);font-weight:600}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px;color:rgba(255,255,255,.82)}
+.foot-bot{display:flex;justify-content:space-between;margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:13.5px;color:rgba(255,255,255,.55)}
+
+/* ============ motion ============ */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* ============ responsive ============ */
+@media (max-width:1180px){
+  :root{--pad:52px}
+  .hero h1{font-size:70px}
+  .hero-grid,.statement-grid,.why-grid,.rev-grid,.svc{grid-template-columns:1fr;gap:40px}
+  .booking-card{grid-template-columns:1fr;gap:32px}
+  .loc-card{grid-template-columns:1fr 1fr;gap:26px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .hero-media .frame img{height:460px}
+  .why-media img{height:440px}
+}
+@media (max-width:720px){
+  :root{--pad:20px;--r:18px}
+  body{font-size:16px}
+  h2{font-size:33px}
+  .lead{font-size:16px}
+  .nav-in{height:74px;gap:14px}
+  .nav img{height:34px}
+  .nav ul{display:none}
+  .nav-act{margin-right:auto}
+  .nav-act .btn-line{display:none}
+  .nav-act .btn{height:42px;padding:0 14px;font-size:13.5px}
+  .burger{display:flex}
+  .hero{padding:36px 0 96px}
+  .hero h1{font-size:50px}
+  .hero p{font-size:16px;margin-bottom:26px}
+  .hero-cta{gap:10px;margin-bottom:30px}
+  .hero-cta .btn{width:100%}
+  .hero-media::before{inset:-10px;border-width:8px}
+  .hero-media .frame img{height:320px}
+  .hero-media .tag{position:static;margin-top:14px;max-width:none}
+  .statement{padding:56px 0 20px}
+  .statement h2{font-size:32px}
+  .services{padding:36px 0 64px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:28px}
+  .svc-main{padding:26px 22px}
+  .svc-main h3{font-size:28px}
+  .svc-grid{grid-template-columns:1fr;gap:14px}
+  .svc-all{flex-direction:column;align-items:flex-start;gap:12px}
+  .why{padding:0 0 64px}
+  .why-media img{height:300px}
+  .why-media .badge{right:12px;top:12px}
+  .pillar{grid-template-columns:40px 1fr;gap:14px;padding:20px 0}
+  .pillar h4{font-size:18px}
+  .steps{padding:60px 0 0}
+  .steps-arc{display:none}
+  .steps-wrap{margin-top:26px}
+  .stops{grid-template-columns:1fr;gap:26px}
+  .stop{padding:0 0 0;text-align:right;display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start}
+  .stop .num{width:52px;height:52px;font-size:19px;margin:0}
+  .stop p{max-width:none}
+  .booking{padding:0 0 64px}
+  .booking-card{padding:24px 18px;border-radius:20px}
+  .booking-card h2{font-size:30px}
+  .form{padding:18px}
+  .slots{grid-template-columns:repeat(3,1fr)}
+  .fields{grid-template-columns:1fr}
+  .reviews{padding:64px 0}
+  .score{padding:30px 22px}
+  .score b{font-size:74px}
+  .location{padding:0 0 70px}
+  .loc-photo{height:240px}
+  .loc-card{grid-template-columns:1fr;gap:22px;margin-top:-90px;padding:24px 20px}
+  .loc-card h3{font-size:24px}
+  .cta{padding:48px 0}
+  .cta h2{font-size:32px}
+  .cta .btn{width:100%}
+  .foot{padding:44px 0 30px}
+  .foot-grid{grid-template-columns:1fr;gap:26px}
+  .foot-bot{flex-direction:column;gap:6px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <img src="photos/logo-white.png" alt="عيادات سوريسو">
+    <ul>
+      <li><a href="#services">الخدمات</a></li>
+      <li><a href="#why">ليه سوريسو</a></li>
+      <li><a href="#steps">زيارتك</a></li>
+      <li><a href="#reviews">آراء المرضى</a></li>
+      <li><a href="#visit">الموقع</a></li>
+    </ul>
+    <div class="nav-act">
+      <a class="btn btn-line" href="#visit">كلمنا</a>
+      <a class="btn btn-y" href="#book">احجز موعدك</a>
+      <span class="burger" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M0 1h18M0 6h18M0 11h12" stroke="#fff" stroke-width="1.6"/></svg></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <span class="kicker"><i></i> عيادات أسنان · ذا جيت بلازا مول، الشيخ زايد</span>
+      <h1>ابتسامة تبدأ<br>بخطوة <em>مطمنة</em></h1>
+      <p>من الكشف والتنظيف لحد الزراعة والتقويم — كل حاجة في مكان واحد، وكل خطوة بنشرحهالك قبل ما نبدأها.</p>
+      <div class="hero-cta">
+        <a class="btn btn-y btn-lg" href="#book">احجز موعدك أونلاين</a>
+        <a class="btn btn-line btn-lg" href="#services">شوف الخدمات</a>
+      </div>
+      <div class="rate">
+        <b>٤٫٧</b>
+        <div><div class="stars">★★★★★</div><span>من ١٤ تقييم على جوجل</span></div>
+      </div>
+    </div>
+    <div class="hero-media rv">
+      <div class="frame"><img src="photos/clinic-hero.webp" alt="غرفة علاج في عيادات سوريسو"></div>
+      <div class="tag">
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="15" rx="4" stroke="#0C2130" stroke-width="1.7"/><path d="M8 3v4M16 3v4M3 10h18" stroke="#0C2130" stroke-width="1.7"/></svg></span>
+        <div><b>أقرب ميعاد متاح</b><span>اختار الخدمة والوقت أونلاين، وفريق الاستقبال يأكد على واتساب</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATEMENT ============ -->
+<section class="statement">
+  <div class="wrap statement-grid">
+    <div class="rv">
+      <h2>مش هنعمل حاجة قبل ما تفهمها</h2>
+      <p class="lead">قبل أي إجراء بنشرحلك إيه اللي هيحصلك، وليه، وكام جلسة — وتقدر تسأل في أي وقت من غير ما تحس إنك مستعجل.</p>
+    </div>
+    <div class="facts rv">
+      <div><b>١٠ أطباء متخصصين</b><span>في كل فروع طب الأسنان</span></div>
+      <div><b>الاثنين – السبت</b><span>من ١٠ الصبح لـ ٩ بالليل</span></div>
+      <div><b>متابعة على واتساب</b><span>بعد كل جلسة لحد ما تطمن</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="kicker"><i></i> الخدمات</span>
+        <h2>اختار اللي محتاجه، والباقي علينا</h2>
+        <p class="lead">كل خدمة ليها مدتها الحقيقية، فتقدر تعرف ميعادك هيكون كام دقيقة قبل ما تحجز.</p>
+      </div>
+    </div>
+
+    <div class="svc">
+      <article class="svc-main rv">
+        <svg class="arc2" viewBox="0 0 420 260" fill="none" aria-hidden="true"><path d="M10 250C60 90 170 20 210 20s150 70 200 230" stroke="#F5C518" stroke-width="2" stroke-dasharray="8 12" opacity=".5"/></svg>
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3.5c3.6 0 6.2 2.5 6.2 6.4 0 2.7-1 4.3-1.8 6.8-.4 1.4-.6 3.1-1.1 4.3-.5 1.3-1.9 1.1-2.3-.3l-1-4.5-1 4.5c-.4 1.4-1.8 1.6-2.3.3-.5-1.2-.7-2.9-1.1-4.3C7 14.2 6 12.6 6 9.9 6 6 8.4 3.5 12 3.5Z" stroke="#0C2130" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+        <h3>كشف وفحص الأسنان</h3>
+        <p>أول خطوة: بنسمعك، بنفحص، وبنطلعلك خطة واضحة مكتوبة — من غير أي التزام بعلاج في نفس اليوم.</p>
+        <div class="meta"><span class="pill">٣٠ دقيقة</span><span class="pill">خطة علاج مكتوبة</span></div>
+        <a class="btn btn-y" href="#book">احجز كشف</a>
+      </article>
+
+      <div class="svc-grid">
+        <article class="svc-card rv">
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 4.5l1.8 4 4.4.5-3.2 3 .8 4.3L12 14.2l-3.8 2.1.8-4.3-3.2-3 4.4-.5L12 4.5Z" stroke="#1D5E8C" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+          <h4>تنظيف وتلميع</h4>
+          <p>إزالة الجير والتصبغات وتلميع المينا.</p>
+          <div class="row"><span class="dur">٤٠ دقيقة</span><a class="go" href="#book">احجز ←</a></div>
+        </article>
+        <article class="svc-card rv">
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="14" rx="4.5" stroke="#1D5E8C" stroke-width="1.7"/><path d="M9 12h6M12 9v6" stroke="#1D5E8C" stroke-width="1.7"/></svg></span>
+          <h4>حشو الأسنان</h4>
+          <p>حشو تجميلي يحافظ على شكل السن ووظيفته.</p>
+          <div class="row"><span class="dur">٤٠ دقيقة</span><a class="go" href="#book">احجز ←</a></div>
+        </article>
+        <article class="svc-card rv">
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 20.5c4.2-2.6 6.2-5.7 6.2-9.4a6.2 6.2 0 10-12.4 0c0 3.7 2 6.8 6.2 9.4Z" stroke="#1D5E8C" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.3" stroke="#1D5E8C" stroke-width="1.7"/></svg></span>
+          <h4>علاج عصب الأسنان</h4>
+          <p>علاج جذور دقيق لإنقاذ السن من الخلع.</p>
+          <div class="row"><span class="dur">٦٠ دقيقة</span><a class="go" href="#book">احجز ←</a></div>
+        </article>
+        <article class="svc-card rv">
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l4 4L20 6.5" stroke="#1D5E8C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h4>كل التخصصات</h4>
+          <p>زراعة، تقويم، أسنان أطفال، وتبييض — بنفس الفريق.</p>
+          <div class="row"><span class="dur">تحت سقف واحد</span><a class="go" href="#book">اختار ←</a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="why" id="why">
+  <div class="wrap why-grid">
+    <div class="why-media rv">
+      <div class="frame"><img src="photos/clinic-care.webp" alt="ركن انتظار هادي في عيادات سوريسو"></div>
+      <div class="badge">الراحة جزء من العلاج</div>
+    </div>
+    <div class="rv">
+      <span class="kicker"><i></i> ليه سوريسو</span>
+      <h2>الناس بترتاح هنا قبل ما تتعالج</h2>
+      <p class="lead">عيادة واحدة فيها التخصصات، الأجهزة، والهدوء — عشان الزيارة تبقى أسهل من اللي متوقعه.</p>
+      <div class="pillars">
+        <div class="pillar"><span class="n">٠١</span><div><h4>تخصصات متكاملة</h4><p>زراعة وتقويم وعلاج جذور وتجميل وأسنان أطفال في نفس المكان.</p></div></div>
+        <div class="pillar"><span class="n">٠٢</span><div><h4>تجهيزات حديثة</h4><p>أجهزة وتقنيات حديثة تقلل وقت الجلسة وتزيد دقة النتيجة.</p></div></div>
+        <div class="pillar"><span class="n">٠٣</span><div><h4>راحة بدون توتر</h4><p>شرح واضح قبل أي خطوة وإيقاع هادي يخليك مطمن طول الزيارة.</p></div></div>
+        <div class="pillar"><span class="n">٠٤</span><div><h4>متابعة بعد العلاج</h4><p>بنفضل متابعين معاك على واتساب بعد الجلسة لحد ما تطمن تمامًا.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section class="steps" id="steps">
+  <div class="wrap">
+    <div class="rv" style="text-align:center">
+      <span class="kicker" style="background:rgba(255,255,255,.1);color:#fff"><i></i> زيارتك الأولى</span>
+      <h2>زيارتك في ٣ خطوات</h2>
+      <p class="lead" style="margin:14px auto 0">مفيش مفاجآت ولا انتظار طويل — كل تفاصيل زيارتك مترتبة قبل ما توصل العيادة.</p>
+    </div>
+    <div class="steps-wrap">
+    <svg class="steps-arc" viewBox="0 0 1200 240" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M30 200C240 30 960 30 1170 200" stroke="#F5C518" stroke-width="2" stroke-dasharray="7 12" opacity=".55"/>
+    </svg>
+    <div class="stops">
+      <div class="stop rv"><span class="num">١</span><div><h4>اختار الخدمة والميعاد</h4><p>حدد الخدمة والموعد المناسب ليك من المواعيد المتاحة في أقل من دقيقة.</p></div></div>
+      <div class="stop rv"><span class="num">٢</span><div><h4>كشف هادي وتشخيص دقيق</h4><p>بنسمعك كويس ونفحص بأحدث التجهيزات ونعرض عليك خطة واضحة وبسيطة.</p></div></div>
+      <div class="stop rv"><span class="num">٣</span><div><h4>علاج مريح ومتابعة</h4><p>بنبدأ في الموعد المحدد، وبعد الجلسة بنفضل متابعين معاك على واتساب.</p></div></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section class="booking" id="book">
+  <div class="wrap">
+    <div class="booking-card rv">
+      <div>
+        <span class="kicker"><i></i> حجز أونلاين</span>
+        <h2>اختار ميعادك دلوقتي</h2>
+        <p class="lead">المواعيد المتاحة قدامك على طول. اختار الخدمة واليوم والساعة، وسيب الباقي علينا.</p>
+        <ul class="reassure">
+          <li><span class="tick">✓</span> هنأكد الحجز على واتساب خلال ساعة عمل</li>
+          <li><span class="tick">✓</span> تقدر تغيّر الميعاد أو تلغيه من غير أي رسوم</li>
+          <li><span class="tick">✓</span> الكشف بياخد ٣٠ دقيقة، وفيه وقت تسأل فيه براحتك</li>
+        </ul>
+      </div>
+      <div class="form">
+        <div class="row">
+          <label>نوع الخدمة</label>
+          <div class="chips">
+            <span class="chip on">كشف وفحص</span>
+            <span class="chip">تنظيف</span>
+            <span class="chip">حشو</span>
+            <span class="chip">علاج عصب</span>
+            <span class="chip">زراعة</span>
+            <span class="chip">تقويم</span>
+          </div>
+        </div>
+        <div class="row">
+          <label>اليوم المناسب</label>
+          <div class="chips">
+            <span class="chip on">النهاردة</span>
+            <span class="chip">بكرة</span>
+            <span class="chip">الأحد</span>
+            <span class="chip">الاثنين</span>
+            <span class="chip">التلات</span>
+          </div>
+        </div>
+        <div class="row">
+          <label>الموعد المتاح</label>
+          <div class="slots">
+            <span class="slot">١١:٠٠ ص</span>
+            <span class="slot">١٢:٣٠ م</span>
+            <span class="slot on">٢:٠٠ م</span>
+            <span class="slot">٣:٣٠ م</span>
+            <span class="slot">٥:٠٠ م</span>
+            <span class="slot">٦:٣٠ م</span>
+            <span class="slot">٧:٣٠ م</span>
+            <span class="slot">٨:٣٠ م</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="fields">
+            <div class="fld">الاسم بالكامل</div>
+            <div class="fld">رقم الموبايل</div>
+          </div>
+        </div>
+        <div class="consent"><span class="box"></span> أوافق على شروط الحجز وسياسة الخصوصية</div>
+        <div class="btn btn-blue">تأكيد الحجز</div>
+        <p class="fine">هنأكد الحجز على واتساب خلال ساعة عمل.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="reviews" id="reviews">
+  <div class="wrap rev-grid">
+    <div class="score rv">
+      <svg class="arc3" viewBox="0 0 320 220" fill="none" aria-hidden="true"><path d="M10 210C50 80 130 20 160 20s110 60 150 190" stroke="#F5C518" stroke-width="58" stroke-linecap="round"/></svg>
+      <b>٤٫٧<small> من ٥</small></b>
+      <div class="stars">★★★★★</div>
+      <p>بناءً على ١٤ تقييم على جوجل</p>
+    </div>
+    <div class="rv">
+      <span class="kicker"><i></i> آراء المرضى</span>
+      <h2>تقييم حقيقي من زوارنا في الشيخ زايد</h2>
+      <p class="lead">تجارب حقيقية مبنية على الهدوء، الدقة في المواعيد، والمتابعة المستمرة بعد كل زيارة.</p>
+      <div class="tags">
+        <span class="tag">هدوء وشرح واضح</span>
+        <span class="tag">دقة في المواعيد</span>
+        <span class="tag">متابعة بعد الجلسة</span>
+        <span class="tag">فريق متخصص</span>
+      </div>
+      <a class="btn btn-blue" href="#book">احجز وشوف بنفسك</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section class="location" id="visit">
+  <div class="loc-photo"><img src="photos/clinic-contact.webp" alt="استقبال عيادات سوريسو"></div>
+  <div class="loc-card rv">
+    <div>
+      <h3>ذا جيت بلازا مول<br>الشيخ زايد، الجيزة</h3>
+      <p>في قلب الشيخ زايد، ومواقف قدام المول.</p>
+    </div>
+    <div class="loc-col">
+      <h5>مواعيد العمل</h5>
+      <div>الاثنين – السبت<br>١٠ الصبح – ٩ بالليل</div>
+    </div>
+    <div class="loc-act">
+      <a class="btn btn-y" href="#book">احجز موعدك</a>
+      <a class="btn btn-line" style="border-color:var(--line);color:var(--blue)" href="#book">تواصل واتساب</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta">
+  <div class="wrap cta-in">
+    <div>
+      <h2>مستنينك. ابتسامتك تستاهل.</h2>
+      <p>احجز ميعادك في دقيقة، والباقي علينا.</p>
+    </div>
+    <a class="btn btn-blue btn-lg" href="#book">احجز موعدك أونلاين</a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="photos/logo-white.png" alt="عيادات سوريسو">
+        <p>صنّاع الابتسامة. عيادات أسنان متكاملة في قلب الشيخ زايد.</p>
+      </div>
+      <div>
+        <h5>روابط</h5>
+        <ul><li>الخدمات</li><li>ليه سوريسو</li><li>زيارتك الأولى</li><li>آراء المرضى</li></ul>
+      </div>
+      <div>
+        <h5>الخدمات</h5>
+        <ul><li>كشف وفحص</li><li>تنظيف وتلميع</li><li>حشو الأسنان</li><li>علاج العصب</li></ul>
+      </div>
+      <div>
+        <h5>تواصل</h5>
+        <ul><li>ذا جيت بلازا مول، الشيخ زايد</li><li>١٠ ص – ٩ م · الاثنين للسبت</li><li>واتساب</li></ul>
+      </div>
+    </div>
+    <div class="foot-bot"><span>جميع الحقوق محفوظة — عيادات سوريسو</span><span>صُنّاع الابتسامة</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.05});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
